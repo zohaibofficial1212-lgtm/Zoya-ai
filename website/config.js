@@ -20,11 +20,11 @@ window.ZOYA_DEFAULT_CONFIG = {
   // APK Download & Links
   // After exporting the APK from AI Studio (Export -> Download APK) or GitHub Releases,
   // place ZoyaAI-debug.apk next to index.html on your web host or paste a direct URL below:
-  apkDownloadUrl: "./ZoyaAI-debug.apk",
+  apkDownloadUrl: "https://github.com/zohaibofficial1212-lgtm/Zoya-ai/releases/download/latest/ZoyaAI-debug.apk",
   apkVersion: "v1.0.0 (Debug Build)",
   apkRequirements: "Android 7.0+ (API 24+) • Recommended Android 12+",
-  apkSizeLabel: "~116 MB (Universal ABI + ML Kit + CameraX)",
-  githubRepoUrl: "https://github.com/",
+  apkSizeLabel: "~115 MB (Universal ABI + ML Kit + CameraX)",
+  githubRepoUrl: "https://github.com/zohaibofficial1212-lgtm/Zoya-ai",
   contactEmail: "zohaibofficial1212@gmail.com",
 
   // Feature Highlights (Customizable)
