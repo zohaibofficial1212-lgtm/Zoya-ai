@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoya AI — Personal Android Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/logo.jpg" alt="Zoya AI Logo" />
+        <span id="navBrand">ZOYA AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How Zoya Works</a>
+        <a href="#voice-demo">Interactive Demo</a>
+        <a href="#download-apk">Download APK</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggleBtn" class="btn btn-outline" type="button">Theme</button>
+        <button id="openCustomizerBtn" class="btn btn-primary" type="button">Customize Site</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge" id="heroTagline">Personal JARVIS-Inspired Android AI Assistant</div>
+          <h1 id="heroTitle">Meet Zoya — Your Natural Pakistani Urdu AI Companion</h1>
+          <p class="hero-greeting" id="heroGreeting">
+            Assalam-o-Alaikum! Main bilkul theek hoon — aaj aapki kya madad kar sakti hoon?
+          </p>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Natural Pakistani Urdu &amp; English voice, Hybrid Gemini AI + Free API Key system, CameraX hand gesture control, Vision OCR, Android phone automation, and a floating JARVIS HUD orb.
+          </p>
+          <div class="hero-cta">
+            <a id="heroApkBtn" href="#download-apk" class="btn btn-primary">Download Android APK</a>
+            <a href="#how-it-works" class="btn btn-outline">See How Zoya Works</a>
+            <button id="heroSpeakBtn" class="btn btn-outline" type="button">Hear Zoya Speak</button>
+          </div>
+          <p class="hero-meta" id="heroMeta">Android 7.0+ (API 24+) • Free Gemini API Key + Keyless Firebase AI • Zero Paid Voice APIs</p>
+        </div>
+
+        <div class="core-stage">
+          <div class="card-badge">ZOYA NEURAL CORE • READY</div>
+          <div class="core-ring-wrap" id="coreRingWrap">
+            <div class="core-ring"></div>
+            <div class="core-ring inner"></div>
+            <img class="core-img" src="./assets/core.jpg" alt="Zoya AI Holographic Core" />
+          </div>
+          <h3 id="coreStatusTitle">Multilingual Pakistani Urdu Voice Active</h3>
+          <p id="coreStatusDesc" style="color: var(--text-muted); font-size: 0.9rem; margin-top: 4px;">
+            Tap &ldquo;Hear Zoya Speak&rdquo; or try the interactive command demo below.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Core Capabilities Built Into Zoya AI</h2>
+          <p>Every feature is customizable via the live Customize Site panel or by editing <code>config.js</code>.</p>
+        </div>
+        <div id="featuresGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- How Zoya Works Interactive Architecture Explorer -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>How Does Zoya AI Work?</h2>
+          <p>Explore each real Android subsystem powering Zoya — from Pakistani Urdu voice synthesis to encrypted Gemini API keys, CameraX gestures, and guarded phone automation.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Zoya Architecture Modules">
+          <button class="tab-btn active" data-module="voice" type="button">1. Urdu Voice</button>
+          <button class="tab-btn" data-module="brain" type="button">2. Gemini &amp; Free Key</button>
+          <button class="tab-btn" data-module="gestures" type="button">3. Hand Gestures</button>
+          <button class="tab-btn" data-module="vision" type="button">4. Vision &amp; OCR</button>
+          <button class="tab-btn" data-module="automation" type="button">5. Phone Automation</button>
+          <button class="tab-btn" data-module="privacy" type="button">6. Floating Orb &amp; Security</button>
+        </div>
+
+        <div class="card architecture-panel" id="moduleDetailCard">
+          <div>
+            <span class="card-badge" id="modBadge">VOICE ENGINE</span>
+            <h3 id="modTitle" style="font-size: 1.35rem; margin-bottom: 10px;">Natural Pakistani Urdu &amp; Multilingual Speech</h3>
+            <p id="modSummary" style="margin-bottom: 16px;"></p>
+            <div class="flow-steps" id="modSteps"></div>
+          </div>
+          <div>
+            <h4 style="margin-bottom: 10px; color: var(--accent-primary);">Under the Hood (Android Implementation)</h4>
+            <pre class="code-box" id="modCode"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Browser Voice & Command Simulator -->
+    <section id="voice-demo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Zoya Voice &amp; Command Preview</h2>
+          <p>Test how Zoya responds in Urdu, Roman Urdu, Hindi, and English, handles arithmetic/offline commands, and flags sensitive actions for confirmation right in your browser.</p>
+        </div>
+
+        <div class="card">
+          <div class="grid-2">
+            <div>
+              <label for="demoLangSelect" style="display:block; font-weight:700; margin-bottom:6px;">Response Language</label>
+              <select id="demoLangSelect">
+                <option value="ROMAN_URDU">Roman Urdu (Pakistani Conversational)</option>
+                <option value="URDU">اردو (Urdu Script • ur-PK)</option>
+                <option value="HINDI">हिन्दी (Hindi • hi-IN)</option>
+                <option value="ENGLISH">English (en-US)</option>
+              </select>
+            </div>
+            <div>
+              <label for="demoCommandInput" style="display:block; font-weight:700; margin-bottom:6px;">Ask Zoya or Test an Automation Command</label>
+              <input id="demoCommandInput" class="input" type="text" placeholder="e.g. Zoya, kya haal hai? / Set alarm for 6:30 am / 25 * 4" />
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <button id="demoSendBtn" class="btn btn-primary" type="button">Ask Zoya &amp; Speak</button>
+            <button id="demoMicBtn" class="btn btn-outline" type="button">Use Browser Mic</button>
+            <button class="btn btn-outline quick-prompt" data-prompt="Zoya, kya haal hai?" type="button">Kya haal hai?</button>
+            <button class="btn btn-outline quick-prompt" data-prompt="Set alarm for 6:30 am" type="button">Set Alarm 6:30</button>
+            <button class="btn btn-outline quick-prompt" data-prompt="25 * 4" type="button">Math: 25 * 4</button>
+            <button class="btn btn-outline quick-prompt" data-prompt="Transfer payment 5000" type="button">Sensitive Safety Guard</button>
+          </div>
+
+          <div id="demoReplyBox" class="demo-reply" aria-live="polite">
+            <strong>ZOYA AI:</strong>
+            <span id="demoReplyText">Assalam-o-Alaikum! Main bilkul theek hoon! Aaj aapki kya madad kar sakti hoon?</span>
+            <div id="demoIntentBadge" style="margin-top: 8px; font-size: 0.85rem; color: var(--accent-secondary);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APK Download & Android Setup Guide -->
+    <section id="download-apk" class="section">
+      <div class="container">
+        <div class="card apk-banner">
+          <div>
+            <span class="card-badge" id="apkVersionBadge">v1.0.0 (Debug Build)</span>
+            <h2 style="font-size: 1.7rem; margin-bottom: 10px;">Download &amp; Install Zoya AI on Android</h2>
+            <p id="apkMetaLine" style="color: var(--text-muted); margin-bottom: 14px;">
+              Android 7.0+ (API 24+) • ~116 MB Universal APK
+            </p>
+            <div class="flow-steps" style="margin-bottom: 16px;">
+              <div class="flow-step">
+                <div class="step-num">1</div>
+                <div><strong>Get the APK:</strong> Export <code>app-debug.apk</code> from AI Studio (<strong>Export &rarr; Download APK</strong>) or GitHub Actions, then place it alongside this site or set your direct link in <strong>Customize Site</strong>.</div>
+              </div>
+              <div class="flow-step">
+                <div class="step-num">2</div>
+                <div><strong>Enable Urdu Voice Pack:</strong> On Android, go to <em>Settings &rarr; Text-to-speech output &rarr; Google Speech Recognition &rarr; Install voice data &rarr; Urdu (Pakistan)</em>.</div>
+              </div>
+              <div class="flow-step">
+                <div class="step-num">3</div>
+                <div><strong>Free Gemini API Key (Optional):</strong> Zoya works keyless via Firebase AI Logic, or paste your free Google AI Studio key inside <em>Account &amp; Settings</em>.</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="apkDownloadAnchor" href="./ZoyaAI-debug.apk" class="btn btn-primary" download>Download ZoyaAI APK</a>
+              <button id="checkApkHostBtn" class="btn btn-outline" type="button">How to Host APK Here</button>
+              <a id="githubAnchor" href="https://github.com/" target="_blank" rel="noopener" class="btn btn-outline">GitHub Repo</a>
+            </div>
+            <div id="apkHostHelp" class="alert-note" style="display:none;">
+              Because this APK is ~116 MB (due to bundled ML Kit &amp; CameraX native libraries), GitHub standard file pushes block files over 100 MB. Host <code>ZoyaAI-debug.apk</code> on <strong>GitHub Releases</strong>, <strong>Firebase Hosting</strong>, <strong>Netlify</strong>, or <strong>Google Drive</strong>, then paste that link into <em>Customize Site &rarr; APK Download URL</em> and download your updated <code>config.js</code>.
+            </div>
+          </div>
+          <div>
+            <img src="./assets/banner.jpg" alt="Zoya AI Futuristic Android Interface" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong id="footerBrand">ZOYA AI</strong> &mdash; Built for Android &amp; Customizable Web Showcase • <a id="footerEmail" href="mailto:zohaibofficial1212@gmail.com" style="color: var(--accent-primary);">zohaibofficial1212@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <!-- Live Website Customizer Drawer -->
+  <div id="customizerBackdrop" class="drawer-backdrop" aria-hidden="true">
+    <aside class="drawer" aria-label="Customize Zoya Website">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="color: var(--accent-primary);">Customize Zoya Website</h3>
+        <button id="closeCustomizerBtn" class="btn btn-outline" type="button">Close</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted);">Changes preview live and save to your browser. Click <strong>Download config.js</strong> to update your hosted website permanently.</p>
+
+      <div>
+        <label for="cfgBrandName">Brand Name</label>
+        <input id="cfgBrandName" class="input" type="text" />
+      </div>
+      <div>
+        <label for="cfgTagline">Top Badge Tagline</label>
+        <input id="cfgTagline" class="input" type="text" />
+      </div>
+      <div>
+        <label for="cfgHeroTitle">Hero Headline</label>
+        <input id="cfgHeroTitle" class="input" type="text" />
+      </div>
+      <div>
+        <label for="cfgHeroGreeting">Zoya Urdu Greeting</label>
+        <input id="cfgHeroGreeting" class="input" type="text" />
+      </div>
+      <div>
+        <label for="cfgHeroSubtitle">Hero Description</label>
+        <textarea id="cfgHeroSubtitle" rows="3"></textarea>
+      </div>
+      <div>
+        <label for="cfgApkUrl">APK Download URL (e.g. GitHub Release or ./ZoyaAI-debug.apk)</label>
+        <input id="cfgApkUrl" class="input" type="url" />
+      </div>
+      <div>
+        <label for="cfgApkVersion">APK Version Label</label>
+        <input id="cfgApkVersion" class="input" type="text" />
+      </div>
+      <div>
+        <label for="cfgGithubUrl">GitHub Repository URL</label>
+        <input id="cfgGithubUrl" class="input" type="url" />
+      </div>
+      <div>
+        <label for="cfgEmail">Contact / Support Email</label>
+        <input id="cfgEmail" class="input" type="email" />
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="cfgAccentPrimary">Primary Glow Color</label>
+          <input id="cfgAccentPrimary" class="input" type="color" style="height:44px; padding:4px;" />
+        </div>
+        <div>
+          <label for="cfgAccentSecondary">Secondary Color</label>
+          <input id="cfgAccentSecondary" class="input" type="color" style="height:44px; padding:4px;" />
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:8px; margin-top:6px;">
+        <button id="downloadConfigBtn" class="btn btn-primary" type="button">Download config.js</button>
+        <button id="resetConfigBtn" class="btn btn-outline" type="button">Reset to Defaults</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

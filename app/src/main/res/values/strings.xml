@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Zoya AI</string>
+    <string name="zoya_accessibility_description">Enables Zoya AI to perform user-initiated global navigation actions such as Home, Back, Recents, and Quick Settings only when you explicitly invoke a voice or gesture command.</string>
+    <string name="zoya_notification_listener_label">Zoya AI Notification Reader</string>
+    <string name="zoya_floating_channel_name">Zoya Floating Assistant</string>
+    <string name="zoya_floating_channel_desc">Keeps the Zoya AI floating bubble available while enabled by you.</string>
+</resources>

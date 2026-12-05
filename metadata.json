@@ -1,0 +1,6 @@
+{
+  "name": "Zoya AI",
+  "description": "Futuristic personal AI assistant with natural Pakistani Urdu voice, Gemini AI brain, camera vision, hand gesture control, Android phone automation, and floating overlay.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

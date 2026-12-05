@@ -1,0 +1,164 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences, Pakistani Urdu voice settings, memory consent, and security toggles for Zoya AI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "preferredLanguage": { "type": "string", "enum": ["URDU", "ROMAN_URDU", "HINDI", "ENGLISH"] },
+        "voiceName": { "type": "string", "description": "Selected Android TTS voice identifier." },
+        "voiceSpeed": { "type": "number", "description": "TTS speaking speed multiplier (0.5 to 2.0)." },
+        "voicePitch": { "type": "number", "description": "TTS voice pitch multiplier (0.5 to 2.0)." },
+        "memoryConsentEnabled": { "type": "boolean" },
+        "biometricLockEnabled": { "type": "boolean" },
+        "offlineFallbackEnabled": { "type": "boolean" },
+        "darkThemeEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "voiceSpeed", "voicePitch", "memoryConsentEnabled", "biometricLockEnabled", "offlineFallbackEnabled", "darkThemeEnabled", "createdAt", "updatedAt"]
+    },
+    "ConversationSession": {
+      "title": "ConversationSession",
+      "description": "A Zoya AI conversation thread.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "language": { "type": "string", "enum": ["URDU", "ROMAN_URDU", "HINDI", "ENGLISH"] },
+        "messageCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "summary", "language", "messageCount", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual user or Zoya AI message inside a conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "zoya"] },
+        "content": { "type": "string" },
+        "language": { "type": "string", "enum": ["URDU", "ROMAN_URDU", "HINDI", "ENGLISH"] },
+        "mode": { "type": "string", "enum": ["VOICE", "TEXT", "VISION", "OFFLINE", "AUTOMATION"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "language", "mode", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-consented context-aware memory item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "category": { "type": "string", "enum": ["PREFERENCE", "FACT", "ROUTINE", "CONTACT", "WORK"] },
+        "content": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "category", "content", "pinned", "createdAt", "updatedAt"]
+    },
+    "ZoyaNote": {
+      "title": "ZoyaNote",
+      "description": "User note or AI-generated document/code snippet.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["NOTE", "DOCUMENT", "CODE", "SUMMARY"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "content", "category", "createdAt", "updatedAt"]
+    },
+    "SmartReminder": {
+      "title": "SmartReminder",
+      "description": "Smart reminder or scheduled task.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "details": { "type": "string" },
+        "dueAtMillis": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "details", "dueAtMillis", "completed", "createdAt", "updatedAt"]
+    },
+    "AutomationRecord": {
+      "title": "AutomationRecord",
+      "description": "Automation execution log, custom voice command, or routine.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "actionType": { "type": "string", "enum": ["OPEN_APP", "SETTINGS", "MEDIA", "ALARM", "REMINDER", "NOTE", "NAVIGATION", "WEB", "ROUTINE", "CUSTOM_VOICE"] },
+        "commandTrigger": { "type": "string" },
+        "targetPayload": { "type": "string" },
+        "status": { "type": "string", "enum": ["SUCCESS", "CONFIRMED", "CANCELLED", "FAILED", "ROUTINE_READY"] },
+        "requiresConfirmation": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "actionType", "commandTrigger", "targetPayload", "status", "requiresConfirmation", "createdAt", "updatedAt"]
+    },
+    "GestureMapping": {
+      "title": "GestureMapping",
+      "description": "Hand gesture customization and calibration profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "gestureKey": { "type": "string", "enum": ["OPEN_PALM", "THUMBS_UP", "PEACE_SIGN", "SWIPE_LEFT", "SWIPE_RIGHT", "PINCH"] },
+        "actionKey": { "type": "string", "enum": ["ACTIVATE_GESTURE_MODE", "CONFIRM_ACTION", "OPEN_VOICE", "OPEN_VISION", "NEXT_SCREEN", "PREV_SCREEN", "PLAY_PAUSE_MEDIA", "MINIMIZE_BUBBLE"] },
+        "enabled": { "type": "boolean" },
+        "calibrated": { "type": "boolean" },
+        "sensitivity": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "gestureKey", "actionKey", "enabled", "calibrated", "sensitivity", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, voice, and privacy preferences."
+    },
+    "/users/{userId}/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/ConversationSession" },
+      "description": "User's Zoya AI conversation threads."
+    },
+    "/users/{userId}/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a conversation thread."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-consented context memory entries."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/ZoyaNote" },
+      "description": "User notes and AI-generated documents."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/SmartReminder" },
+      "description": "Smart reminders and scheduled tasks."
+    },
+    "/users/{userId}/automations/{automationId}": {
+      "schema": { "$ref": "#/entities/AutomationRecord" },
+      "description": "Phone automation history, custom voice commands, and routines."
+    },
+    "/users/{userId}/gesture_mappings/{gestureId}": {
+      "schema": { "$ref": "#/entities/GestureMapping" },
+      "description": "Configurable hand gesture to assistant action mappings."
+    }
+  }
+}
