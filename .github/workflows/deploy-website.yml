@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -29,18 +29,61 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: 'gradle'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK Licenses
+        run: |
+          if [ -n "${ANDROID_HOME:-}" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
+
+      - name: Restore Debug Keystore
+        run: base64 -d debug.keystore.base64 > debug.keystore
 
       - name: Build Zoya AI Debug APK
-        run: gradle :app:assembleDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --no-daemon
 
-      - name: Bundle APK into website folder for direct download
-        run: cp app/build/outputs/apk/debug/app-debug.apk website/ZoyaAI-debug.apk
+      - name: Publish APK to GitHub Release (latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk ZoyaAI-debug.apk
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest ZoyaAI-debug.apk --clobber
+          else
+            gh release create latest ZoyaAI-debug.apk \
+              --target "${{ github.sha }}" \
+              --title "Zoya AI Latest Android APK" \
+              --notes "Automated debug APK build for Zoya AI (${GITHUB_SHA::7})."
+          fi
+
+      - name: Configure Website APK Download & Repo URLs
+        run: |
+          node -e '
+            const fs = require("fs");
+            const repo = process.env.GITHUB_REPOSITORY;
+            let cfg = fs.readFileSync("website/config.js", "utf8");
+            cfg = cfg.replace(
+              "apkDownloadUrl: \"./ZoyaAI-debug.apk\"",
+              `apkDownloadUrl: "https://github.com/${repo}/releases/download/latest/ZoyaAI-debug.apk"`
+            );
+            cfg = cfg.replace(
+              "githubRepoUrl: \"https://github.com/\"",
+              `githubRepoUrl: "https://github.com/${repo}"`
+            );
+            fs.writeFileSync("website/config.js", cfg);
+          '
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
-      - name: Upload website + APK artifact
+      - name: Upload website artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: website
