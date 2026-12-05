@@ -157,6 +157,19 @@ if (action in [PAYMENT, SEND_MESSAGE, DELETE_FILE, SECURITY]) {
 
   function loadConfig() {
     const base = structuredClone(window.ZOYA_DEFAULT_CONFIG);
+    if (window.location.hostname.endsWith(".github.io")) {
+      const owner = window.location.hostname.split(".")[0];
+      const segments = window.location.pathname.split("/").filter(Boolean);
+      const repoSlug = segments[0] ? `${owner}/${segments[0]}` : "";
+      if (repoSlug) {
+        if (!base.githubRepoUrl || base.githubRepoUrl === "https://github.com/") {
+          base.githubRepoUrl = `https://github.com/${repoSlug}`;
+        }
+        if (!base.apkDownloadUrl || base.apkDownloadUrl === "./ZoyaAI-debug.apk") {
+          base.apkDownloadUrl = `https://github.com/${repoSlug}/releases/download/latest/ZoyaAI-debug.apk`;
+        }
+      }
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
